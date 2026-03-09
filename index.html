@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les Deux Guerres Mondiales</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Special+Elite&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ══════════════════════════════════════
+       PAGE 1 — ACCUEIL
+  ══════════════════════════════════════ -->
+  <div class="page active" id="page-0" data-index="0">
+    <div class="hero-inner">
+      <div class="particles" id="particles"></div>
+      <div class="barbed-wire top"></div>
+      <div class="barbed-wire bottom"></div>
+
+      <div class="hero-content">
+        <p class="hero-date">1914 — 1918 · 1939 — 1945</p>
+        <h1 class="hero-title">
+          <span class="l1">Les Deux</span>
+          <span class="l2">Guerres</span>
+          <span class="l3">Mondiales</span>
+        </h1>
+        <p class="hero-sub">
+          Deux conflits dévastateurs qui ont redéfini l'humanité, remodelé les frontières
+          et laissé des cicatrices indélébiles dans l'histoire du monde.
+        </p>
+        <div class="hero-stats">
+          <div class="h-stat">
+            <span class="h-num" data-target="80" data-suffix="M+">0</span>
+            <span class="h-lbl">Victimes totales</span>
+          </div>
+          <div class="h-stat">
+            <span class="h-num" data-target="30" data-suffix=" ans">0</span>
+            <span class="h-lbl">Années de conflit</span>
+          </div>
+          <div class="h-stat">
+            <span class="h-num" data-target="100" data-suffix="+">0</span>
+            <span class="h-lbl">Pays impliqués</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PAGE 2 — CONTEXTE
+  ══════════════════════════════════════ -->
+  <div class="page" id="page-1" data-index="1">
+    <div class="wire-deco top"></div>
+    <div class="page-inner">
+      <div class="ctx-grid">
+        <div class="rev-l">
+          <p class="section-label">Contexte historique</p>
+          <h2 class="section-title">Deux Cataclysmes qui ont Changé le Monde</h2>
+          <p class="body-text">La Première Guerre mondiale (1914‑1918), née des rivalités impérialistes et des tensions nationalistes, plongea l'Europe dans une guerre de tranchées sans précédent. Plus de 17 millions de personnes perdirent la vie.</p>
+          <p class="body-text">Vingt ans plus tard, les séquelles du traité de Versailles et la montée du fascisme engendrèrent un conflit encore plus meurtrier : la Seconde Guerre mondiale (1939‑1945), première guerre totale impliquant des civils à une échelle inimaginable.</p>
+        </div>
+        <div class="rev-r">
+          <blockquote class="big-quote">
+            "Ceux qui ne peuvent pas se souvenir du passé sont condamnés à le répéter."
+            <cite>— George Santayana, 1905</cite>
+          </blockquote>
+          <div class="mini-stats">
+            <div class="mini-stat ww1c">
+              <span class="mini-num">17M</span>
+              <span class="mini-lbl">Morts — WWI</span>
+            </div>
+            <div class="mini-stat ww2c">
+              <span class="mini-num">70M</span>
+              <span class="mini-lbl">Morts — WWII</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PAGE 3 — CHRONOLOGIE
+  ══════════════════════════════════════ -->
+  <div class="page" id="page-2" data-index="2">
+    <div class="wire-deco top"></div>
+    <div class="page-inner chrono-inner">
+      <div class="rev">
+        <p class="section-label">Frise Chronologique</p>
+        <h2 class="section-title">Les Grandes Dates de l'Histoire</h2>
+        <p class="section-sub">Chaque événement, une fracture. Chaque bataille, des milliers de destins brisés.</p>
+      </div>
+
+      <div class="timeline-tabs rev">
+        <button class="tab-btn active" data-war="ww1">Première Guerre Mondiale</button>
+        <button class="tab-btn" data-war="ww2">Deuxième Guerre Mondiale</button>
+      </div>
+
+      <div class="timeline-scroll">
+        <!-- WWI -->
+        <div class="timeline-track active" id="ww1-track">
+          <div class="track-line"></div>
+          <div class="events-row">
+            <div class="t-ev odd">
+              <div class="ev-card"><span class="ev-year">1914</span><span class="ev-title">⚡ Attentat de Sarajevo</span><p>Assassinat de l'archiduc François-Ferdinand. Début de la Grande Guerre le 28 juillet.</p></div>
+              <div class="ev-stem"></div><div class="ev-dot"></div>
+            </div>
+            <div class="t-ev even">
+              <div class="ev-dot"></div><div class="ev-stem"></div>
+              <div class="ev-card"><span class="ev-year">1914</span><span class="ev-title">🛡 Course à la Mer</span><p>Début de la guerre de tranchées. Front occidental stabilisé sur 700 km.</p></div>
+            </div>
+            <div class="t-ev odd">
+              <div class="ev-card"><span class="ev-year">1915</span><span class="ev-title">⚗ Gaz de Combat</span><p>Première utilisation massive du chlore à Ypres. Nouvelle ère de la guerre chimique.</p></div>
+              <div class="ev-stem"></div><div class="ev-dot"></div>
+            </div>
+            <div class="t-ev even">
+              <div class="ev-dot"></div><div class="ev-stem"></div>
+              <div class="ev-card"><span class="ev-year">1916</span><span class="ev-title">💀 Verdun</span><p>700 000 victimes en 10 mois. Symbole de l'enfer des tranchées.</p></div>
+            </div>
+            <div class="t-ev odd">
+              <div class="ev-card"><span class="ev-year">1916</span><span class="ev-title">⚔️ La Somme</span><p>60 000 soldats britanniques tués le premier jour. Premiers chars d'assaut.</p></div>
+              <div class="ev-stem"></div><div class="ev-dot"></div>
+            </div>
+            <div class="t-ev even">
+              <div class="ev-dot"></div><div class="ev-stem"></div>
+              <div class="ev-card"><span class="ev-year">1917</span><span class="ev-title">🇺🇸 Entrée des USA</span><p>Les États-Unis déclarent la guerre à l'Allemagne. Tournant décisif.</p></div>
+            </div>
+            <div class="t-ev odd">
+              <div class="ev-card"><span class="ev-year">1917</span><span class="ev-title">🔴 Révolution Russe</span><p>La Russie signe l'armistice de Brest-Litovsk et quitte la guerre.</p></div>
+              <div class="ev-stem"></div><div class="ev-dot"></div>
+            </div>
+            <div class="t-ev even">
+              <div class="ev-dot"></div><div class="ev-stem"></div>
+              <div class="ev-card"><span class="ev-year">1918</span><span class="ev-title">🕊 Armistice</span><p>11 novembre, 11h00. Fin de la Grande Guerre. 17 millions de morts.</p></div>
+            </div>
+            <div class="t-ev odd">
+              <div class="ev-card"><span class="ev-year">1919</span><span class="ev-title">📜 Traité de Versailles</span><p>L'Allemagne est humiliée. Les germes de la Seconde Guerre sont semés.</p></div>
+              <div class="ev-stem"></div><div class="ev-dot"></div>
+            </div>
+          </div>
+        </div>
+        <!-- WWII -->
+        <div class="timeline-track" id="ww2-track">
+          <div class="track-line"></div>
+          <div class="events-row">
+            <div class="t-ev odd">
+              <div class="ev-card"><span class="ev-year">1933</span><span class="ev-title">🎭 Hitler au Pouvoir</span><p>Nommé chancelier d'Allemagne. Le IIIe Reich se met en place.</p></div>
+              <div class="ev-stem"></div><div class="ev-dot"></div>
+            </div>
+            <div class="t-ev even">
+              <div class="ev-dot"></div><div class="ev-stem"></div>
+              <div class="ev-card"><span class="ev-year">1939</span><span class="ev-title">⚡ Blitzkrieg — Pologne</span><p>1er septembre : invasion de la Pologne. France et R-U déclarent la guerre.</p></div>
+            </div>
+            <div class="t-ev odd">
+              <div class="ev-card"><span class="ev-year">1940</span><span class="ev-title">🗼 Chute de Paris</span><p>14 juin : les troupes allemandes entrent dans Paris. Armistice signé.</p></div>
+              <div class="ev-stem"></div><div class="ev-dot"></div>
+            </div>
+            <div class="t-ev even">
+              <div class="ev-dot"></div><div class="ev-stem"></div>
+              <div class="ev-card"><span class="ev-year">1941</span><span class="ev-title">🔱 Barbarossa & Pearl Harbor</span><p>Invasion de l'URSS et attaque japonaise. La guerre devient mondiale.</p></div>
+            </div>
+            <div class="t-ev odd">
+              <div class="ev-card"><span class="ev-year">1942</span><span class="ev-title">☠ La Shoah</span><p>Conférence de Wannsee. "Solution finale". 6 millions de Juifs exterminés.</p></div>
+              <div class="ev-stem"></div><div class="ev-dot"></div>
+            </div>
+            <div class="t-ev even">
+              <div class="ev-dot"></div><div class="ev-stem"></div>
+              <div class="ev-card"><span class="ev-year">1943</span><span class="ev-title">❄ Stalingrad</span><p>Victoire soviétique décisive. Tournant de la guerre à l'Est.</p></div>
+            </div>
+            <div class="t-ev odd">
+              <div class="ev-card"><span class="ev-year">1944</span><span class="ev-title">⚓ Débarquement</span><p>6 juin : D-Day en Normandie. 156 000 soldats. Libération de l'Europe.</p></div>
+              <div class="ev-stem"></div><div class="ev-dot"></div>
+            </div>
+            <div class="t-ev even">
+              <div class="ev-dot"></div><div class="ev-stem"></div>
+              <div class="ev-card"><span class="ev-year">1945</span><span class="ev-title">☢ Hiroshima & Nagasaki</span><p>6 et 9 août : bombes atomiques. 200 000 morts civils. Fin au Pacifique.</p></div>
+            </div>
+            <div class="t-ev odd">
+              <div class="ev-card"><span class="ev-year">1945</span><span class="ev-title">🕊 Capitulation</span><p>8 mai : Victoire en Europe. 2 sept. : Japon capitule. 70 millions de morts.</p></div>
+              <div class="ev-stem"></div><div class="ev-dot"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PAGE 4 — STATISTIQUES
+  ══════════════════════════════════════ -->
+  <div class="page" id="page-3" data-index="3">
+    <div class="wire-deco top"></div>
+    <div class="page-inner">
+      <div class="rev" style="text-align:center">
+        <p class="section-label">Statistiques</p>
+        <h2 class="section-title">Le Coût Humain de la Guerre</h2>
+        <p class="section-sub">Des chiffres qui dépassent l'entendement. Chaque nombre cache des millions d'histoires individuelles.</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card rev" data-delay="0.1">
+          <span class="s-icon">⚰️</span>
+          <span class="s-number" data-target="17" data-suffix="M">0</span>
+          <span class="s-name">Morts — 1ère Guerre</span>
+          <div class="s-bar"><div class="s-fill" style="--w:24%"></div></div>
+          <p class="s-ctx">Dont 7M de civils. Soldats morts dans les tranchées de l'Artois au Chemin des Dames.</p>
+        </div>
+        <div class="stat-card rev" data-delay="0.2">
+          <span class="s-icon">💀</span>
+          <span class="s-number" data-target="70" data-suffix="M">0</span>
+          <span class="s-name">Morts — 2ème Guerre</span>
+          <div class="s-bar"><div class="s-fill" style="--w:100%"></div></div>
+          <p class="s-ctx">Dont 55% de civils. Guerre totale : bombardements, génocides, famines et maladies.</p>
+        </div>
+        <div class="stat-card rev" data-delay="0.3">
+          <span class="s-icon">🎖</span>
+          <span class="s-number" data-target="65" data-suffix="M">0</span>
+          <span class="s-name">Soldats mobilisés — WWII</span>
+          <div class="s-bar"><div class="s-fill" style="--w:93%"></div></div>
+          <p class="s-ctx">Plus grand déploiement militaire de l'histoire humaine sur tous les continents.</p>
+        </div>
+        <div class="stat-card rev" data-delay="0.4">
+          <span class="s-icon">✡️</span>
+          <span class="s-number" data-target="6" data-suffix="M">0</span>
+          <span class="s-name">Victimes de la Shoah</span>
+          <div class="s-bar"><div class="s-fill" style="--w:75%"></div></div>
+          <p class="s-ctx">Génocide systématique du peuple juif par le régime nazi entre 1941 et 1945.</p>
+        </div>
+        <div class="stat-card rev" data-delay="0.5">
+          <span class="s-icon">🇷🇺</span>
+          <span class="s-number" data-target="27" data-suffix="M">0</span>
+          <span class="s-name">Soviétiques tués — WWII</span>
+          <div class="s-bar"><div class="s-fill" style="--w:38%"></div></div>
+          <p class="s-ctx">Pays le plus touché. Siège de Leningrad : 800 000 morts en 872 jours.</p>
+        </div>
+        <div class="stat-card rev" data-delay="0.6">
+          <span class="s-icon">💸</span>
+          <span class="s-number" data-target="4000" data-suffix="Md$">0</span>
+          <span class="s-name">Coût économique — WWII</span>
+          <div class="s-bar"><div class="s-fill" style="--w:85%"></div></div>
+          <p class="s-ctx">En valeur actuelle. Le conflit le plus coûteux de l'histoire économique mondiale.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PAGE 5 — COMPARAISON
+  ══════════════════════════════════════ -->
+  <div class="page" id="page-4" data-index="4">
+    <div class="wire-deco top"></div>
+    <div class="page-inner">
+      <div class="rev" style="text-align:center">
+        <p class="section-label">Analyse Comparative</p>
+        <h2 class="section-title">WWI vs WWII : Face à Face</h2>
+      </div>
+      <div class="compare-wrap rev">
+        <div class="c-col ww1-col">
+          <span class="war-badge ww1-badge">WWI</span>
+          <span class="war-dates">1914 — 1918</span>
+          <div class="fact"><div class="fbullet ww1-b"></div><div><span class="flabel">Durée</span><span class="fval">4 ans, 3 mois</span></div></div>
+          <div class="fact"><div class="fbullet ww1-b"></div><div><span class="flabel">Victimes militaires</span><span class="fval">10 millions</span></div></div>
+          <div class="fact"><div class="fbullet ww1-b"></div><div><span class="flabel">Victimes civiles</span><span class="fval">7 millions</span></div></div>
+          <div class="fact"><div class="fbullet ww1-b"></div><div><span class="flabel">Pays impliqués</span><span class="fval">30+ nations</span></div></div>
+          <div class="fact"><div class="fbullet ww1-b"></div><div><span class="flabel">Type de guerre</span><span class="fval">Tranchées</span></div></div>
+          <div class="fact"><div class="fbullet ww1-b"></div><div><span class="flabel">Innovations</span><span class="fval">Gaz, chars, avions</span></div></div>
+          <div class="fact"><div class="fbullet ww1-b"></div><div><span class="flabel">Cause principale</span><span class="fval">Rivalités impérialistes</span></div></div>
+          <div class="fact"><div class="fbullet ww1-b"></div><div><span class="flabel">Fin du conflit</span><span class="fval">Armistice 11 nov. 1918</span></div></div>
+        </div>
+        <div class="c-div"><span>VS</span></div>
+        <div class="c-col ww2-col">
+          <span class="war-badge ww2-badge">WWII</span>
+          <span class="war-dates">1939 — 1945</span>
+          <div class="fact"><div class="fbullet ww2-b"></div><div><span class="flabel">Durée</span><span class="fval">6 ans, 1 jour</span></div></div>
+          <div class="fact"><div class="fbullet ww2-b"></div><div><span class="flabel">Victimes militaires</span><span class="fval">21–25 millions</span></div></div>
+          <div class="fact"><div class="fbullet ww2-b"></div><div><span class="flabel">Victimes civiles</span><span class="fval">50–55 millions</span></div></div>
+          <div class="fact"><div class="fbullet ww2-b"></div><div><span class="flabel">Pays impliqués</span><span class="fval">57 nations</span></div></div>
+          <div class="fact"><div class="fbullet ww2-b"></div><div><span class="flabel">Type de guerre</span><span class="fval">Guerre totale & mobile</span></div></div>
+          <div class="fact"><div class="fbullet ww2-b"></div><div><span class="flabel">Innovations</span><span class="fval">Bombe atomique, V2, radar</span></div></div>
+          <div class="fact"><div class="fbullet ww2-b"></div><div><span class="flabel">Cause principale</span><span class="fval">Nazisme & expansionnisme</span></div></div>
+          <div class="fact"><div class="fbullet ww2-b"></div><div><span class="flabel">Fin du conflit</span><span class="fval">Capitulation 2 sept. 1945</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PAGE 6 — GRAPHIQUES
+  ══════════════════════════════════════ -->
+  <div class="page" id="page-5" data-index="5">
+    <div class="wire-deco top"></div>
+    <div class="page-inner">
+      <div class="rev" style="text-align:center">
+        <p class="section-label">Visualisation des données</p>
+        <h2 class="section-title">Chiffres en Perspective</h2>
+      </div>
+      <div class="charts-grid">
+        <div class="chart-box rev">
+          <p class="chart-title">⚰ Pertes humaines par pays — WWII (millions)</p>
+          <div class="bar-chart">
+            <div class="b-row"><span class="b-lbl">URSS</span><div class="b-track"><div class="b-fill" style="--bw:100%;--bc:#8B1A1A,#C0392B"><span>27M</span></div></div></div>
+            <div class="b-row"><span class="b-lbl">Chine</span><div class="b-track"><div class="b-fill" style="--bw:60%;--bc:#6B0000,#8B1A1A"><span>15M</span></div></div></div>
+            <div class="b-row"><span class="b-lbl">Allemagne</span><div class="b-track"><div class="b-fill" style="--bw:31%;--bc:#8B6914,#C9A84C"><span>7.4M</span></div></div></div>
+            <div class="b-row"><span class="b-lbl">Pologne</span><div class="b-track"><div class="b-fill" style="--bw:25%;--bc:#5C0000,#8B1A1A"><span>6M</span></div></div></div>
+            <div class="b-row"><span class="b-lbl">Japon</span><div class="b-track"><div class="b-fill" style="--bw:15%;--bc:#8B6914,#D4A017"><span>3.1M</span></div></div></div>
+            <div class="b-row"><span class="b-lbl">France</span><div class="b-track"><div class="b-fill" style="--bw:7%;--bc:#3D3D3D,#6B6B6B"><span>560K</span></div></div></div>
+            <div class="b-row"><span class="b-lbl">Royaume-Uni</span><div class="b-track"><div class="b-fill" style="--bw:5%;--bc:#3D3D3D,#6B6B6B"><span>450K</span></div></div></div>
+            <div class="b-row"><span class="b-lbl">USA</span><div class="b-track"><div class="b-fill" style="--bw:4%;--bc:#3D3D3D,#6B6B6B"><span>418K</span></div></div></div>
+          </div>
+        </div>
+        <div class="chart-box rev" style="transition-delay:.15s">
+          <p class="chart-title">📊 Répartition Militaires / Civils</p>
+          <div class="donut-wrap">
+            <div class="donut-block">
+              <p class="donut-label-title">Première Guerre Mondiale</p>
+              <div class="donut-row">
+                <div class="donut-chart">
+                  <svg class="donut-svg" viewBox="0 0 110 110">
+                    <circle class="donut-bg" cx="55" cy="55" r="42"/>
+                    <circle class="donut-ring" cx="55" cy="55" r="42" stroke="#C9A84C" style="--offset:111"/>
+                  </svg>
+                  <div class="donut-lbl">
+                    <span class="donut-pct" style="color:#C9A84C">59%</span>
+                    <span class="donut-sub">Militaires</span>
+                  </div>
+                </div>
+                <div class="legend">
+                  <div class="leg-item"><div class="leg-dot" style="background:#C9A84C"></div>Militaires — 59% (~10M)</div>
+                  <div class="leg-item"><div class="leg-dot" style="background:#3D3D3D"></div>Civils — 41% (~7M)</div>
+                </div>
+              </div>
+            </div>
+            <div class="donut-block">
+              <p class="donut-label-title">Deuxième Guerre Mondiale</p>
+              <div class="donut-row">
+                <div class="donut-chart">
+                  <svg class="donut-svg" viewBox="0 0 110 110">
+                    <circle class="donut-bg" cx="55" cy="55" r="42"/>
+                    <circle class="donut-ring" cx="55" cy="55" r="42" stroke="#8B1A1A" style="--offset:104"/>
+                  </svg>
+                  <div class="donut-lbl">
+                    <span class="donut-pct" style="color:#8B1A1A">61%</span>
+                    <span class="donut-sub">Civils</span>
+                  </div>
+                </div>
+                <div class="legend">
+                  <div class="leg-item"><div class="leg-dot" style="background:#8B1A1A"></div>Civils — 61% (~42M)</div>
+                  <div class="leg-item"><div class="leg-dot" style="background:#3D3D3D"></div>Militaires — 39% (~28M)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PAGE 7 — BATAILLES
+  ══════════════════════════════════════ -->
+  <div class="page" id="page-6" data-index="6">
+    <div class="wire-deco top"></div>
+    <div class="page-inner">
+      <div class="rev" style="text-align:center">
+        <p class="section-label">Batailles Historiques</p>
+        <h2 class="section-title">Les Théâtres d'Opérations</h2>
+        <p class="section-sub">Des lieux gravés dans la mémoire collective, où des hommes ont affronté l'impensable.</p>
+      </div>
+      <div class="battles-grid">
+        <div class="battle-card rev" data-delay="0.05">
+          <span class="b-tag ww1-tag">Première Guerre</span>
+          <h3 class="b-name">Bataille de Verdun</h3>
+          <p class="b-date">21 fév. — 18 déc. 1916</p>
+          <div class="b-cas"><span class="cas-lbl">Victimes :</span><span class="cas-num">700 000</span></div>
+          <p class="b-desc">La bataille la plus longue de la WWI. Symbole de la résistance française, le champ de bataille reste partiellement inhabitable aujourd'hui.</p>
+        </div>
+        <div class="battle-card rev" data-delay="0.1">
+          <span class="b-tag ww1-tag">Première Guerre</span>
+          <h3 class="b-name">Bataille de la Somme</h3>
+          <p class="b-date">1er juil. — 18 nov. 1916</p>
+          <div class="b-cas"><span class="cas-lbl">Victimes :</span><span class="cas-num">1 100 000</span></div>
+          <p class="b-desc">Le 1er juillet 1916 : jour le plus meurtrier de l'armée britannique avec 57 470 victimes. Premier déploiement massif de chars d'assaut.</p>
+        </div>
+        <div class="battle-card rev" data-delay="0.15">
+          <span class="b-tag ww1-tag">Première Guerre</span>
+          <h3 class="b-name">Bataille d'Ypres</h3>
+          <p class="b-date">Trois batailles : 1914, 1915, 1917</p>
+          <div class="b-cas"><span class="cas-lbl">Victimes :</span><span class="cas-num">850 000</span></div>
+          <p class="b-desc">Trois batailles dans la boue des Flandres. Première utilisation massive du gaz moutarde. Passchendaele : symbole de l'horreur des tranchées.</p>
+        </div>
+        <div class="battle-card rev" data-delay="0.2">
+          <span class="b-tag ww2-tag">Deuxième Guerre</span>
+          <h3 class="b-name">Bataille de Stalingrad</h3>
+          <p class="b-date">17 juil. 1942 — 2 fév. 1943</p>
+          <div class="b-cas"><span class="cas-lbl">Victimes :</span><span class="cas-num">2 000 000</span></div>
+          <p class="b-desc">Tournant décisif de la guerre. La 6e Armée allemande encerclée capitule. Première grande défaite de la Wehrmacht. Bataille la plus meurtrière de l'histoire.</p>
+        </div>
+        <div class="battle-card rev" data-delay="0.25">
+          <span class="b-tag ww2-tag">Deuxième Guerre</span>
+          <h3 class="b-name">Débarquement en Normandie</h3>
+          <p class="b-date">6 juin — 25 août 1944</p>
+          <div class="b-cas"><span class="cas-lbl">Victimes :</span><span class="cas-num">425 000</span></div>
+          <p class="b-desc">La plus grande opération amphibie de l'histoire. 156 000 soldats alliés débarquent sur les plages normandes. Début de la libération de l'Europe occidentale.</p>
+        </div>
+        <div class="battle-card rev" data-delay="0.3">
+          <span class="b-tag ww2-tag">Deuxième Guerre</span>
+          <h3 class="b-name">Siège de Leningrad</h3>
+          <p class="b-date">8 sept. 1941 — 27 jan. 1944</p>
+          <div class="b-cas"><span class="cas-lbl">Victimes :</span><span class="cas-num">1 800 000</span></div>
+          <p class="b-desc">872 jours de siège. La population civile résiste malgré la famine et le froid. 800 000 civils morts principalement de faim et de froid.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PAGE 8 — FIN
+  ══════════════════════════════════════ -->
+  <div class="page" id="page-7" data-index="7">
+    <div class="fin-inner">
+      <div class="rev">
+        <span class="fin-ornament">✦</span>
+        <p class="fin-quote">"La paix est le seul combat qui vaille la peine d'être mené."</p>
+        <p class="fin-author">— Albert Camus</p>
+        <div class="fin-rule"></div>
+        <p class="fin-text">Ces conflits ont transformé le monde à jamais. Comprendre leur histoire est un devoir de mémoire envers les millions de vies sacrifiées. L'humanité ne doit jamais oublier.</p>
+        <div class="fin-rule"></div>
+        <p class="fin-credits">Les Deux Guerres Mondiales · Mémoire Historique · 1914–1945</p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- #app -->
+
+<!-- ══════════════════════════════════════
+     NAVIGATION FIXE
+══════════════════════════════════════ -->
+<nav id="nav">
+  <button class="nav-btn active" data-page="0">Accueil</button>
+  <button class="nav-btn" data-page="1">Contexte</button>
+  <button class="nav-btn" data-page="2">Chronologie</button>
+  <button class="nav-btn" data-page="3">Statistiques</button>
+  <button class="nav-btn" data-page="4">Comparaison</button>
+  <button class="nav-btn" data-page="5">Graphiques</button>
+  <button class="nav-btn" data-page="6">Batailles</button>
+  <button class="nav-btn" data-page="7">Fin</button>
+</nav>
+
+<!-- Points latéraux -->
+<div id="dots"></div>
+
+<!-- Flèches -->
+<button class="arrow hidden" id="arrow-up">▲</button>
+<button class="arrow" id="arrow-down">▼</button>
+
+<script src="script.js"></script>
+</body>
+</html>

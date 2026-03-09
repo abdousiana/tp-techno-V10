@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les Deux Guerres Mondiales</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Special+Elite&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+/* ═══════════════════════════════════════════════════
+   style.css — Les Deux Guerres Mondiales (multi-page)
+   Sections : Variables · Reset · App · Pages · Nav ·
+              Hero · Contexte · Chronologie · Stats ·
+              Comparaison · Graphiques · Batailles · Fin ·
+              Animations · Responsive
+═══════════════════════════════════════════════════ */
+
+/* ───────────────────────────────────────────────────
+   1. VARIABLES CSS
+─────────────────────────────────────────────────── */
+:root {
+  /* Palette */
+  --sepia:        #8B6914;
+  --sepia-light:  #C9A84C;
+  --blood:        #8B1A1A;
+  --blood-dark:   #5C0000;
+  --ash:          #3D3D3D;
+  --parchment:    #F2E4C4;
+  --ink:          #0D0600;
+  --gold:         #D4A017;
+  --grey:         #6B6B6B;
+  --grey-lt:      #9A8A7A;
+
+  /* Typographie */
+  --font-d: 'Playfair Display', serif;
+  --font-s: 'Special Elite', cursive;
+  --font-b: 'Crimson Text', serif;
+
+  /* Easing */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ───────────────────────────────────────────────────
+   2. RESET
+─────────────────────────────────────────────────── */
+*, *::before, *::after {
+  margin: 0; padding: 0; box-sizing: border-box;
+}
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--ink);
+  color: var(--parchment);
+  font-family: var(--font-b);
+  cursor: crosshair;
+}
+
+/* Grain de film */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: .35;
+}
+
+/* ───────────────────────────────────────────────────
+   3. APP CONTAINER
+─────────────────────────────────────────────────── */
+#app {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ───────────────────────────────────────────────────
+   4. SYSTÈME DE PAGES
+─────────────────────────────────────────────────── */
+.page {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(40px);
+  transition: opacity .55s var(--ease), transform .55s var(--ease);
+  scrollbar-width: thin;
+  scrollbar-color: var(--blood) transparent;
+}
+.page::-webkit-scrollbar       { width: 3px; }
+.page::-webkit-scrollbar-thumb { background: var(--blood); }
+
+/* États de transition */
+.page.active      { opacity: 1; pointer-events: all; transform: translateY(0); }
+.page.exit-up     { opacity: 0; transform: translateY(-55px); }
+.page.exit-down   { opacity: 0; transform: translateY(55px); }
+.page.enter-up    { opacity: 0; transform: translateY(55px); }
+.page.enter-down  { opacity: 0; transform: translateY(-55px); }
+
+/* ───────────────────────────────────────────────────
+   5. NAVIGATION FIXE (barre du bas)
+─────────────────────────────────────────────────── */
+#nav {
+  position: fixed;
+  left: 50%;
+  bottom: 1.8rem;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: flex;
+  gap: 0;
+  background: rgba(10, 6, 0, .93);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(139, 105, 20, .28);
+  overflow: hidden;
+}
+
+.nav-btn {
+  padding: .62rem 1.1rem;
+  background: transparent;
+  border: none;
+  border-right: 1px solid rgba(139, 105, 20, .2);
+  color: var(--grey);
+  font-family: var(--font-s);
+  font-size: .66rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  position: relative;
+  white-space: nowrap;
+  transition: background .25s, color .25s;
+}
+.nav-btn:last-child  { border-right: none; }
+.nav-btn::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--blood);
+  transform: scaleX(0);
+  transition: transform .25s;
+}
+.nav-btn:hover           { color: var(--sepia-light); }
+.nav-btn.active          { color: var(--parchment); }
+.nav-btn.active::after   { transform: scaleX(1); }
+
+/* ───────────────────────────────────────────────────
+   6. POINTS LATÉRAUX
+─────────────────────────────────────────────────── */
+#dots {
+  position: fixed;
+  right: 1.4rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: .58rem;
+  z-index: 1000;
+}
+
+.dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--grey);
+  cursor: pointer;
+  transition: background .3s, transform .3s;
+}
+.dot.active { background: var(--gold); transform: scale(1.55); }
+
+/* ───────────────────────────────────────────────────
+   7. FLÈCHES HAUT / BAS
+─────────────────────────────────────────────────── */
+.arrow {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  background: transparent;
+  border: none;
+  color: rgba(201, 168, 76, .4);
+  font-size: 1.3rem;
+  cursor: pointer;
+  padding: .4rem;
+  transition: color .3s, opacity .3s;
+}
+.arrow:hover { color: var(--gold); }
+.arrow.hidden { opacity: 0; pointer-events: none; }
+
+#arrow-up   { top: .9rem; }
+#arrow-down { bottom: 5.2rem; }
+
+/* ───────────────────────────────────────────────────
+   8. LAYOUT COMMUN DES PAGES
+─────────────────────────────────────────────────── */
+.page-inner {
+  min-height: 100vh;
+  padding: 4.5rem 3rem 8rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Fil de fer barbelé décoratif */
+.wire-deco {
+  position: absolute;
+  left: 0; right: 0;
+  height: 22px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0px, transparent 18px,
+    var(--ash) 18px, var(--ash) 20px,
+    transparent 20px, transparent 38px
+  );
+  opacity: .22;
+}
+.wire-deco.top { top: 0; }
+
+/* Typographie partagée */
+.section-label {
+  font-family: var(--font-s);
+  font-size: .7rem;
+  letter-spacing: .42em;
+  text-transform: uppercase;
+  color: var(--blood);
+  margin-bottom: .8rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.section-label::before,
+.section-label::after {
+  content: '';
+  width: 48px; height: 1px;
+  background: var(--blood);
+  opacity: .5;
+}
+
+.section-title {
+  font-family: var(--font-d);
+  font-size: clamp(1.8rem, 4vw, 2.9rem);
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: .9rem;
+}
+
+.section-sub {
+  color: var(--grey-lt);
+  font-size: 1rem;
+  line-height: 1.7;
+  max-width: 680px;
+}
+
+.body-text {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #C9B89A;
+  margin-top: 1rem;
+}
+
+/* ───────────────────────────────────────────────────
+   9. PAGE 1 — HERO (ACCUEIL)
+─────────────────────────────────────────────────── */
+#page-0 {
+  background: radial-gradient(ellipse at center, #2A1A0A 0%, var(--ink) 70%);
+}
+#page-0::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 50%, rgba(139,26,26,.14) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 80% 30%, rgba(139,105,20,.09) 0%, transparent 60%);
+}
+
+.hero-inner {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-content {
+  text-align: center;
+  padding: 2rem;
+  z-index: 2;
+  position: relative;
+}
+
+/* Particules */
+.particles {
+  position: absolute; inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--sepia-light);
+  animation: float-up linear infinite;
+  opacity: 0;
+}
+@keyframes float-up {
+  0%   { transform: translateY(100vh) translateX(0);   opacity: 0;   }
+  10%  { opacity: .55; }
+  90%  { opacity: .22; }
+  100% { transform: translateY(-8vh)  translateX(30px); opacity: 0;  }
+}
+
+/* Barbed wire dans le hero */
+.barbed-wire {
+  position: absolute;
+  left: 0; right: 0; height: 22px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0px, transparent 18px,
+    var(--ash) 18px, var(--ash) 20px,
+    transparent 20px, transparent 38px
+  );
+  opacity: .3;
+}
+.barbed-wire.top    { top: 0; }
+.barbed-wire.bottom { bottom: 0; }
+
+/* Texte hero */
+.hero-date {
+  font-family: var(--font-s);
+  font-size: clamp(.8rem, 1.8vw, .95rem);
+  letter-spacing: .44em;
+  color: var(--sepia-light);
+  margin-bottom: 1.4rem;
+  animation: fade-in 1s .4s both;
+}
+
+.hero-title {
+  font-family: var(--font-d);
+  font-size: clamp(3.5rem, 12vw, 9rem);
+  font-weight: 900;
+  line-height: .88;
+  text-transform: uppercase;
+  letter-spacing: -.02em;
+  animation: title-reveal 1.2s .7s var(--ease) both;
+}
+.hero-title .l1 { display: block; color: var(--parchment); }
+.hero-title .l2 { display: block; color: var(--blood); font-style: italic; -webkit-text-stroke: 1px var(--sepia); }
+.hero-title .l3 { display: block; color: var(--sepia-light); font-size: .53em; letter-spacing: .16em; font-style: normal; }
+
+.hero-sub {
+  margin-top: 2rem;
+  font-size: clamp(.95rem, 2.2vw, 1.2rem);
+  font-style: italic;
+  color: var(--grey-lt);
+  max-width: 560px;
+  margin-left: auto; margin-right: auto;
+  line-height: 1.65;
+  animation: fade-in 1s 1.3s both;
+  opacity: 0;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 3rem;
+  justify-content: center;
+  margin-top: 2.8rem;
+  animation: fade-in 1s 1.9s both;
+  opacity: 0;
+}
+.h-stat   { text-align: center; }
+.h-num    { display: block; font-family: var(--font-d); font-size: clamp(1.8rem,4vw,2.4rem); font-weight: 900; color: var(--gold); }
+.h-lbl    { font-family: var(--font-s); font-size: .67rem; letter-spacing: .2em; text-transform: uppercase; color: var(--grey); }
+
+/* ───────────────────────────────────────────────────
+   10. PAGE 2 — CONTEXTE
+─────────────────────────────────────────────────── */
+#page-1 {
+  background: linear-gradient(135deg, #120A02 0%, #0D0500 100%);
+  position: relative;
+}
+
+.ctx-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.big-quote {
+  font-family: var(--font-d);
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-style: italic;
+  color: var(--sepia-light);
+  border-left: 3px solid var(--blood);
+  padding: 1rem 1.5rem;
+  line-height: 1.5;
+  position: relative;
+}
+.big-quote::before {
+  content: '"';
+  font-size: 5rem; color: var(--blood); opacity: .17;
+  position: absolute; top: -.8rem; left: .5rem; line-height: 1;
+}
+.big-quote cite {
+  display: block;
+  font-family: var(--font-s); font-size: .78rem; letter-spacing: .1em;
+  font-style: normal; color: var(--grey); margin-top: .8rem;
+}
+
+.mini-stats { display: flex; gap: 1rem; margin-top: 2rem; }
+.mini-stat {
+  flex: 1; padding: 1.2rem;
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.06);
+}
+.mini-num { display: block; font-family: var(--font-d); font-size: 2rem; font-weight: 900; }
+.mini-lbl { font-size: .78rem; color: var(--grey); font-family: var(--font-s); letter-spacing: .1em; }
+.ww1c .mini-num { color: var(--sepia-light); }
+.ww2c .mini-num { color: var(--blood); }
+
+/* ───────────────────────────────────────────────────
+   11. PAGE 3 — CHRONOLOGIE
+─────────────────────────────────────────────────── */
+#page-2 {
+  background: linear-gradient(160deg, #0A0500, #130800);
+  position: relative;
+}
+
+.chrono-inner { justify-content: flex-start; padding-top: 5rem; }
+
+.timeline-tabs {
+  display: flex;
+  gap: 0;
+  border: 1px solid rgba(139, 105, 20, .3);
+  max-width: 480px;
+  margin: 1.5rem 0;
+}
+.tab-btn {
+  flex: 1; padding: .68rem 1.2rem;
+  background: transparent; border: none;
+  border-right: 1px solid rgba(139, 105, 20, .3);
+  color: var(--grey); font-family: var(--font-s);
+  font-size: .76rem; letter-spacing: .14em;
+  text-transform: uppercase; cursor: pointer;
+  transition: background .25s, color .25s;
+}
+.tab-btn:last-child  { border-right: none; }
+.tab-btn.active      { background: var(--blood); color: var(--parchment); }
+.tab-btn:hover:not(.active) { background: rgba(139,26,26,.18); color: var(--sepia-light); }
+
+.timeline-scroll {
+  overflow-x: auto; flex: 1;
+  padding: .5rem 0 1.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--blood) transparent;
+}
+.timeline-scroll::-webkit-scrollbar       { height: 3px; }
+.timeline-scroll::-webkit-scrollbar-thumb { background: var(--blood); }
+
+.timeline-track        { display: none; position: relative; min-width: max-content; padding: 3rem 1rem; }
+.timeline-track.active { display: block; }
+
+.track-line {
+  position: absolute; top: 50%; left: 0; right: 0; height: 2px;
+  background: linear-gradient(to right, transparent, var(--sepia) 5%, var(--sepia) 95%, transparent);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.events-row {
+  display: flex; gap: 4.5rem;
+  align-items: center; position: relative;
+}
+
+.t-ev {
+  width: 180px; display: flex;
+  flex-direction: column; align-items: center;
+  cursor: pointer;
+}
+.t-ev.odd  { padding-bottom: 145px; }
+.t-ev.even { flex-direction: column-reverse; padding-top: 145px; }
+
+.ev-dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--blood);
+  border: 2px solid var(--sepia-light);
+  flex-shrink: 0; z-index: 2;
+  transition: transform .3s, box-shadow .3s;
+}
+.t-ev:hover .ev-dot { transform: scale(1.9); box-shadow: 0 0 16px var(--blood); }
+
+.ev-stem { width: 1px; height: 40px; flex-shrink: 0; }
+.t-ev.odd  .ev-stem { background: linear-gradient(to bottom, var(--sepia), transparent); }
+.t-ev.even .ev-stem { background: linear-gradient(to top,   var(--sepia), transparent); }
+
+.ev-card {
+  background: rgba(20,12,2,.96);
+  border: 1px solid rgba(139, 105, 20, .2);
+  padding: .9rem 1rem; width: 180px;
+  transition: transform .3s, border-color .3s, box-shadow .3s;
+}
+.t-ev:hover .ev-card {
+  border-color: rgba(139, 26, 26, .5);
+  transform: scale(1.04);
+  box-shadow: 0 6px 24px rgba(139, 26, 26, .2);
+}
+.ev-year  { display: block; font-family: var(--font-d); font-size: 1.45rem; font-weight: 900; color: var(--blood); line-height: 1; }
+.ev-title { display: block; font-family: var(--font-s); font-size: .72rem; color: var(--gold); margin: .2rem 0 .4rem; letter-spacing: .04em; }
+.ev-card p { font-size: .8rem; color: var(--grey-lt); line-height: 1.45; }
+
+/* ───────────────────────────────────────────────────
+   12. PAGE 4 — STATISTIQUES
+─────────────────────────────────────────────────── */
+#page-3 {
+  background: var(--blood-dark);
+  position: relative;
+  overflow: hidden;
+}
+#page-3::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 10% 50%, rgba(0,0,0,.5) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 90% 20%, rgba(0,0,0,.3) 0%, transparent 60%);
+  pointer-events: none;
+}
+#page-3 .page-inner { position: relative; z-index: 1; }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.3rem;
+  margin-top: 1.8rem;
+}
+
+.stat-card {
+  background: rgba(0,0,0,.4);
+  border: 1px solid rgba(212, 160, 23, .17);
+  padding: 1.5rem;
+  position: relative; overflow: hidden;
+  transition: transform .3s, border-color .3s;
+}
+.stat-card:hover { transform: translateY(-5px); border-color: rgba(212,160,23,.44); }
+.stat-card::after {
+  content: ''; position: absolute;
+  bottom: 0; left: 0; right: 0; height: 3px;
+  background: var(--gold);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .5s var(--ease);
+}
+.stat-card:hover::after { transform: scaleX(1); }
+
+.s-icon   { display: block; font-size: 1.6rem; margin-bottom: .6rem; filter: grayscale(.3); }
+.s-number { display: block; font-family: var(--font-d); font-size: clamp(1.6rem,3vw,2.2rem); font-weight: 900; color: var(--gold); line-height: 1; margin-bottom: .2rem; }
+.s-name   { display: block; font-family: var(--font-s); font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; color: var(--parchment); margin-bottom: .7rem; }
+.s-bar    { height: 3px; background: rgba(255,255,255,.08); position: relative; overflow: hidden; margin-bottom: .5rem; }
+.s-fill   { position: absolute; top: 0; left: 0; height: 100%; width: 0; background: linear-gradient(to right, var(--blood), var(--gold)); transition: width 1.6s var(--ease); }
+.s-fill.go { width: var(--w); }
+.s-ctx    { font-size: .76rem; color: rgba(201,168,76,.5); line-height: 1.4; }
+
+/* ───────────────────────────────────────────────────
+   13. PAGE 5 — COMPARAISON
+─────────────────────────────────────────────────── */
+#page-4 {
+  background: linear-gradient(135deg, #100600, #0A0400);
+  position: relative;
+}
+
+.compare-wrap {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  margin-top: 2rem;
+}
+
+.c-col { padding: 1.8rem; }
+.ww1-col {
+  background: linear-gradient(135deg, rgba(139,105,20,.07), rgba(139,105,20,.02));
+  border: 1px solid rgba(139,105,20,.2);
+  border-right: none;
+}
+.ww2-col {
+  background: linear-gradient(225deg, rgba(139,26,26,.07), rgba(139,26,26,.02));
+  border: 1px solid rgba(139,26,26,.2);
+  border-left: none;
+}
+
+.c-div {
+  width: 3px;
+  background: linear-gradient(to bottom, transparent, var(--sepia), var(--blood), var(--sepia), transparent);
+  display: flex; align-items: center; justify-content: center;
+}
+.c-div span {
+  writing-mode: vertical-rl;
+  font-family: var(--font-s); font-size: .65rem;
+  letter-spacing: .35em; color: var(--grey); text-transform: uppercase;
+}
+
+.war-badge { display: block; font-family: var(--font-d); font-size: 2.4rem; font-weight: 900; }
+.ww1-badge { color: var(--sepia-light); }
+.ww2-badge { color: var(--blood); }
+
+.war-dates {
+  display: block; font-family: var(--font-s); font-size: .72rem;
+  letter-spacing: .2em; color: var(--grey); text-transform: uppercase; margin-bottom: 1.4rem;
+}
+
+.fact {
+  display: flex; align-items: flex-start; gap: .8rem;
+  margin-bottom: .9rem; padding-bottom: .9rem;
+  border-bottom: 1px solid rgba(255,255,255,.04);
+}
+.fact:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+.fbullet { width: 5px; height: 5px; border-radius: 50%; margin-top: .5rem; flex-shrink: 0; }
+.ww1-b   { background: var(--sepia-light); }
+.ww2-b   { background: var(--blood); }
+
+.flabel { display: block; font-family: var(--font-s); font-size: .63rem; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); margin-bottom: .12rem; }
+.fval   { font-family: var(--font-d); font-size: .95rem; font-weight: 700; color: var(--parchment); }
+
+/* ───────────────────────────────────────────────────
+   14. PAGE 6 — GRAPHIQUES
+─────────────────────────────────────────────────── */
+#page-5 {
+  background: linear-gradient(160deg, #080400, #0F0600);
+  position: relative;
+}
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 1.8rem;
+}
+
+.chart-box {
+  background: rgba(20,12,2,.8);
+  border: 1px solid rgba(139,105,20,.14);
+  padding: 1.8rem;
+}
+.chart-title {
+  font-family: var(--font-s); font-size: .75rem; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem;
+}
+
+.bar-chart { display: flex; flex-direction: column; gap: .8rem; }
+.b-row     { display: flex; align-items: center; gap: 1rem; }
+.b-lbl     { font-size: .76rem; color: var(--grey); width: 105px; text-align: right; flex-shrink: 0; }
+.b-track   { flex: 1; height: 18px; background: rgba(255,255,255,.05); position: relative; overflow: hidden; }
+.b-fill {
+  position: absolute; top: 0; left: 0; height: 100%; width: 0;
+  background: linear-gradient(to right, var(--bc));
+  transition: width 1.5s var(--ease);
+  display: flex; align-items: center; justify-content: flex-end; padding-right: 5px;
+}
+.b-fill.go  { width: var(--bw); }
+.b-fill span { font-family: var(--font-s); font-size: .6rem; color: rgba(0,0,0,.75); white-space: nowrap; }
+
+/* Donuts */
+.donut-wrap  { display: flex; flex-direction: column; gap: 1.8rem; }
+.donut-block { }
+.donut-label-title { font-size: .78rem; color: var(--grey); font-style: italic; margin-bottom: .9rem; }
+.donut-row   { display: flex; align-items: center; gap: 1.5rem; }
+.donut-chart { position: relative; width: 110px; height: 110px; flex-shrink: 0; }
+.donut-svg   { transform: rotate(-90deg); width: 110px; height: 110px; }
+.donut-bg    { fill: none; stroke: rgba(255,255,255,.06); stroke-width: 18; }
+.donut-ring  {
+  fill: none; stroke-width: 18; stroke-linecap: butt;
+  stroke-dasharray: 263.9;
+  stroke-dashoffset: 263.9;
+  transition: stroke-dashoffset 2s var(--ease);
+}
+.donut-ring.go { stroke-dashoffset: var(--offset); }
+.donut-lbl   { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.donut-pct   { font-family: var(--font-d); font-size: 1.2rem; font-weight: 900; }
+.donut-sub   { font-size: .5rem; color: var(--grey); text-align: center; line-height: 1.3; }
+
+.legend      { display: flex; flex-direction: column; gap: .6rem; }
+.leg-item    { display: flex; align-items: center; gap: .5rem; font-size: .78rem; color: var(--grey); }
+.leg-dot     { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+/* ───────────────────────────────────────────────────
+   15. PAGE 7 — BATAILLES
+─────────────────────────────────────────────────── */
+#page-6 {
+  background: linear-gradient(160deg, #0A0600, #0F0700);
+  position: relative;
+}
+
+.battles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.3rem;
+  margin-top: 1.8rem;
+}
+
+.battle-card {
+  background: rgba(15,9,1,.9);
+  border: 1px solid rgba(139,105,20,.13);
+  padding: 1.5rem;
+  position: relative; overflow: hidden; cursor: pointer;
+  transition: transform .4s var(--ease), border-color .4s, box-shadow .4s;
+}
+.battle-card::before {
+  content: ''; position: absolute; top: 0; left: 0;
+  width: 3px; height: 0;
+  background: var(--blood);
+  transition: height .4s var(--ease);
+}
+.battle-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(139,26,26,.38);
+  box-shadow: 0 18px 45px rgba(0,0,0,.55);
+}
+.battle-card:hover::before { height: 100%; }
+
+.b-tag {
+  display: inline-block; font-family: var(--font-s); font-size: .6rem;
+  letter-spacing: .28em; text-transform: uppercase; padding: .18rem .5rem; margin-bottom: .8rem;
+}
+.ww1-tag { color: var(--sepia-light); border: 1px solid rgba(139,105,20,.38); background: rgba(139,105,20,.08); }
+.ww2-tag { color: var(--blood);       border: 1px solid rgba(139,26,26,.38);  background: rgba(139,26,26,.08);  }
+
+.b-name { font-family: var(--font-d); font-size: 1.1rem; font-weight: 700; color: var(--parchment); margin-bottom: .2rem; }
+.b-date { font-size: .77rem; color: var(--grey); font-style: italic; margin-bottom: .7rem; }
+.b-cas  { display: flex; align-items: center; gap: .6rem; margin-bottom: .6rem; }
+.cas-lbl { font-family: var(--font-s); font-size: .6rem; letter-spacing: .1em; text-transform: uppercase; color: var(--grey); }
+.cas-num { font-family: var(--font-d); font-size: .9rem; font-weight: 700; color: var(--gold); }
+.b-desc  { font-size: .8rem; color: #857565; line-height: 1.55; }
+
+/* ───────────────────────────────────────────────────
+   16. PAGE 8 — FIN
+─────────────────────────────────────────────────── */
+#page-7 {
+  background: radial-gradient(ellipse at center, #1A0A02 0%, #050200 80%);
+  display: flex; align-items: center; justify-content: center;
+}
+
+.fin-inner {
+  text-align: center;
+  max-width: 700px;
+  padding: 4rem 2rem;
+  width: 100%;
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.fin-ornament {
+  display: block; font-family: var(--font-d);
+  font-size: 4rem; color: var(--blood); opacity: .3;
+  line-height: 1; margin-bottom: 1rem;
+}
+.fin-quote  { font-family: var(--font-d); font-size: clamp(1.4rem,3vw,2.2rem); font-style: italic; color: var(--sepia-light); line-height: 1.4; margin-bottom: .8rem; }
+.fin-author { font-size: .88rem; color: var(--grey); font-style: italic; }
+.fin-rule   { width: 50px; height: 1px; background: var(--blood); margin: 2rem auto; }
+.fin-text   { font-size: 1rem; color: var(--grey-lt); line-height: 1.75; margin-bottom: 2rem; }
+.fin-credits { font-family: var(--font-s); font-size: .64rem; letter-spacing: .22em; color: rgba(107,107,107,.4); text-transform: uppercase; }
+
+/* ───────────────────────────────────────────────────
+   17. ANIMATIONS DE RÉVÉLATION
+─────────────────────────────────────────────────── */
+.rev {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .7s var(--ease), transform .7s var(--ease);
+}
+.rev.show { opacity: 1; transform: translateY(0); }
+
+.rev-l {
+  opacity: 0;
+  transform: translateX(-36px);
+  transition: opacity .7s var(--ease), transform .7s var(--ease);
+}
+.rev-l.show { opacity: 1; transform: translateX(0); }
+
+.rev-r {
+  opacity: 0;
+  transform: translateX(36px);
+  transition: opacity .7s var(--ease), transform .7s var(--ease);
+}
+.rev-r.show { opacity: 1; transform: translateX(0); }
+
+/* Délais via data-delay */
+[data-delay="0.05"]  { transition-delay: .05s; }
+[data-delay="0.1"]   { transition-delay: .1s;  }
+[data-delay="0.15"]  { transition-delay: .15s; }
+[data-delay="0.2"]   { transition-delay: .2s;  }
+[data-delay="0.25"]  { transition-delay: .25s; }
+[data-delay="0.3"]   { transition-delay: .3s;  }
+[data-delay="0.4"]   { transition-delay: .4s;  }
+[data-delay="0.5"]   { transition-delay: .5s;  }
+[data-delay="0.6"]   { transition-delay: .6s;  }
+
+/* Keyframes globaux */
+@keyframes fade-in      { to { opacity: 1; } }
+@keyframes title-reveal { 0% { opacity:0; transform:translateY(60px) skewY(3deg); filter:blur(12px); } 100% { opacity:1; transform:translateY(0) skewY(0); filter:blur(0); } }
+
+/* Ripple click */
+@keyframes ripple-out {
+  0%   { transform: translate(-50%,-50%) scale(1);  opacity: .8; }
+  100% { transform: translate(-50%,-50%) scale(14); opacity: 0;  }
+}
+
+/* ───────────────────────────────────────────────────
+   18. RESPONSIVE
+─────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .ctx-grid      { grid-template-columns: 1fr; gap: 2.5rem; }
+  .compare-wrap  { grid-template-columns: 1fr; }
+  .c-div         { width: 100%; height: 3px; }
+  .c-div span    { writing-mode: horizontal-tb; }
+  .ww1-col       { border-right: 1px solid rgba(139,105,20,.2); border-bottom: none; }
+  .ww2-col       { border-left: 1px solid rgba(139,26,26,.2); border-top: none; }
+  .stats-grid    { grid-template-columns: 1fr 1fr; }
+  .battles-grid  { grid-template-columns: 1fr 1fr; }
+  .charts-grid   { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .hero-stats    { flex-direction: column; gap: 1rem; }
+  .stats-grid,
+  .battles-grid  { grid-template-columns: 1fr; }
+  #nav           { flex-wrap: wrap; bottom: 1rem; }
+  .page-inner    { padding: 4rem 1.5rem 7rem; }
+  #dots          { display: none; }
+}
+
+</style>
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ══════════════════════════════════════
+       PAGE 1 — ACCUEIL
+  ══════════════════════════════════════ -->
+  <div class="page active" id="page-0" data-index="0">
+    <div class="hero-inner">
+      <div class="particles" id="particles"></div>
+      <div class="barbed-wire top"></div>
+      <div class="barbed-wire bottom"></div>
+
+      <div class="hero-content">
+        <p class="hero-date">1914 — 1918 · 1939 — 1945</p>
+        <h1 class="hero-title">
+          <span class="l1">Les Deux</span>
+          <span class="l2">Guerres</span>
+          <span class="l3">Mondiales</span>
+        </h1>
+        <p class="hero-sub">
+          Deux conflits dévastateurs qui ont redéfini l'humanité, remodelé les frontières
+          et laissé des cicatrices indélébiles dans l'histoire du monde.
+        </p>
+        <div class="hero-stats">
+          <div class="h-stat">
+            <span class="h-num" data-target="80" data-suffix="M+">0</span>
+            <span class="h-lbl">Victimes totales</span>
+          </div>
+          <div class="h-stat">
+            <span class="h-num" data-target="30" data-suffix=" ans">0</span>
+            <span class="h-lbl">Années de conflit</span>
+          </div>
+          <div class="h-stat">
+            <span class="h-num" data-target="100" data-suffix="+">0</span>
+            <span class="h-lbl">Pays impliqués</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PAGE 2 — CONTEXTE
+  ══════════════════════════════════════ -->
+  <div class="page" id="page-1" data-index="1">
+    <div class="wire-deco top"></div>
+    <div class="page-inner">
+      <div class="ctx-grid">
+        <div class="rev-l">
+          <p class="section-label">Contexte historique</p>
+          <h2 class="section-title">Deux Cataclysmes qui ont Changé le Monde</h2>
+          <p class="body-text">La Première Guerre mondiale (1914‑1918), née des rivalités impérialistes et des tensions nationalistes, plongea l'Europe dans une guerre de tranchées sans précédent. Plus de 17 millions de personnes perdirent la vie.</p>
+          <p class="body-text">Vingt ans plus tard, les séquelles du traité de Versailles et la montée du fascisme engendrèrent un conflit encore plus meurtrier : la Seconde Guerre mondiale (1939‑1945), première guerre totale impliquant des civils à une échelle inimaginable.</p>
+        </div>
+        <div class="rev-r">
+          <blockquote class="big-quote">
+            "Ceux qui ne peuvent pas se souvenir du passé sont condamnés à le répéter."
+            <cite>— George Santayana, 1905</cite>
+          </blockquote>
+          <div class="mini-stats">
+            <div class="mini-stat ww1c">
+              <span class="mini-num">17M</span>
+              <span class="mini-lbl">Morts — WWI</span>
+            </div>
+            <div class="mini-stat ww2c">
+              <span class="mini-num">70M</span>
+              <span class="mini-lbl">Morts — WWII</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PAGE 3 — CHRONOLOGIE
+  ══════════════════════════════════════ -->
+  <div class="page" id="page-2" data-index="2">
+    <div class="wire-deco top"></div>
+    <div class="page-inner chrono-inner">
+      <div class="rev">
+        <p class="section-label">Frise Chronologique</p>
+        <h2 class="section-title">Les Grandes Dates de l'Histoire</h2>
+        <p class="section-sub">Chaque événement, une fracture. Chaque bataille, des milliers de destins brisés.</p>
+      </div>
+
+      <div class="timeline-tabs rev">
+        <button class="tab-btn active" data-war="ww1">Première Guerre Mondiale</button>
+        <button class="tab-btn" data-war="ww2">Deuxième Guerre Mondiale</button>
+      </div>
+
+      <div class="timeline-scroll">
+        <!-- WWI -->
+        <div class="timeline-track active" id="ww1-track">
+          <div class="track-line"></div>
+          <div class="events-row">
+            <div class="t-ev odd">
+              <div class="ev-card"><span class="ev-year">1914</span><span class="ev-title">⚡ Attentat de Sarajevo</span><p>Assassinat de l'archiduc François-Ferdinand. Début de la Grande Guerre le 28 juillet.</p></div>
+              <div class="ev-stem"></div><div class="ev-dot"></div>
+            </div>
+            <div class="t-ev even">
+              <div class="ev-dot"></div><div class="ev-stem"></div>
+              <div class="ev-card"><span class="ev-year">1914</span><span class="ev-title">🛡 Course à la Mer</span><p>Début de la guerre de tranchées. Front occidental stabilisé sur 700 km.</p></div>
+            </div>
+            <div class="t-ev odd">
+              <div class="ev-card"><span class="ev-year">1915</span><span class="ev-title">⚗ Gaz de Combat</span><p>Première utilisation massive du chlore à Ypres. Nouvelle ère de la guerre chimique.</p></div>
+              <div class="ev-stem"></div><div class="ev-dot"></div>
+            </div>
+            <div class="t-ev even">
+              <div class="ev-dot"></div><div class="ev-stem"></div>
+              <div class="ev-card"><span class="ev-year">1916</span><span class="ev-title">💀 Verdun</span><p>700 000 victimes en 10 mois. Symbole de l'enfer des tranchées.</p></div>
+            </div>
+            <div class="t-ev odd">
+              <div class="ev-card"><span class="ev-year">1916</span><span class="ev-title">⚔️ La Somme</span><p>60 000 soldats britanniques tués le premier jour. Premiers chars d'assaut.</p></div>
+              <div class="ev-stem"></div><div class="ev-dot"></div>
+            </div>
+            <div class="t-ev even">
+              <div class="ev-dot"></div><div class="ev-stem"></div>
+              <div class="ev-card"><span class="ev-year">1917</span><span class="ev-title">🇺🇸 Entrée des USA</span><p>Les États-Unis déclarent la guerre à l'Allemagne. Tournant décisif.</p></div>
+            </div>
+            <div class="t-ev odd">
+              <div class="ev-card"><span class="ev-year">1917</span><span class="ev-title">🔴 Révolution Russe</span><p>La Russie signe l'armistice de Brest-Litovsk et quitte la guerre.</p></div>
+              <div class="ev-stem"></div><div class="ev-dot"></div>
+            </div>
+            <div class="t-ev even">
+              <div class="ev-dot"></div><div class="ev-stem"></div>
+              <div class="ev-card"><span class="ev-year">1918</span><span class="ev-title">🕊 Armistice</span><p>11 novembre, 11h00. Fin de la Grande Guerre. 17 millions de morts.</p></div>
+            </div>
+            <div class="t-ev odd">
+              <div class="ev-card"><span class="ev-year">1919</span><span class="ev-title">📜 Traité de Versailles</span><p>L'Allemagne est humiliée. Les germes de la Seconde Guerre sont semés.</p></div>
+              <div class="ev-stem"></div><div class="ev-dot"></div>
+            </div>
+          </div>
+        </div>
+        <!-- WWII -->
+        <div class="timeline-track" id="ww2-track">
+          <div class="track-line"></div>
+          <div class="events-row">
+            <div class="t-ev odd">
+              <div class="ev-card"><span class="ev-year">1933</span><span class="ev-title">🎭 Hitler au Pouvoir</span><p>Nommé chancelier d'Allemagne. Le IIIe Reich se met en place.</p></div>
+              <div class="ev-stem"></div><div class="ev-dot"></div>
+            </div>
+            <div class="t-ev even">
+              <div class="ev-dot"></div><div class="ev-stem"></div>
+              <div class="ev-card"><span class="ev-year">1939</span><span class="ev-title">⚡ Blitzkrieg — Pologne</span><p>1er septembre : invasion de la Pologne. France et R-U déclarent la guerre.</p></div>
+            </div>
+            <div class="t-ev odd">
+              <div class="ev-card"><span class="ev-year">1940</span><span class="ev-title">🗼 Chute de Paris</span><p>14 juin : les troupes allemandes entrent dans Paris. Armistice signé.</p></div>
+              <div class="ev-stem"></div><div class="ev-dot"></div>
+            </div>
+            <div class="t-ev even">
+              <div class="ev-dot"></div><div class="ev-stem"></div>
+              <div class="ev-card"><span class="ev-year">1941</span><span class="ev-title">🔱 Barbarossa & Pearl Harbor</span><p>Invasion de l'URSS et attaque japonaise. La guerre devient mondiale.</p></div>
+            </div>
+            <div class="t-ev odd">
+              <div class="ev-card"><span class="ev-year">1942</span><span class="ev-title">☠ La Shoah</span><p>Conférence de Wannsee. "Solution finale". 6 millions de Juifs exterminés.</p></div>
+              <div class="ev-stem"></div><div class="ev-dot"></div>
+            </div>
+            <div class="t-ev even">
+              <div class="ev-dot"></div><div class="ev-stem"></div>
+              <div class="ev-card"><span class="ev-year">1943</span><span class="ev-title">❄ Stalingrad</span><p>Victoire soviétique décisive. Tournant de la guerre à l'Est.</p></div>
+            </div>
+            <div class="t-ev odd">
+              <div class="ev-card"><span class="ev-year">1944</span><span class="ev-title">⚓ Débarquement</span><p>6 juin : D-Day en Normandie. 156 000 soldats. Libération de l'Europe.</p></div>
+              <div class="ev-stem"></div><div class="ev-dot"></div>
+            </div>
+            <div class="t-ev even">
+              <div class="ev-dot"></div><div class="ev-stem"></div>
+              <div class="ev-card"><span class="ev-year">1945</span><span class="ev-title">☢ Hiroshima & Nagasaki</span><p>6 et 9 août : bombes atomiques. 200 000 morts civils. Fin au Pacifique.</p></div>
+            </div>
+            <div class="t-ev odd">
+              <div class="ev-card"><span class="ev-year">1945</span><span class="ev-title">🕊 Capitulation</span><p>8 mai : Victoire en Europe. 2 sept. : Japon capitule. 70 millions de morts.</p></div>
+              <div class="ev-stem"></div><div class="ev-dot"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PAGE 4 — STATISTIQUES
+  ══════════════════════════════════════ -->
+  <div class="page" id="page-3" data-index="3">
+    <div class="wire-deco top"></div>
+    <div class="page-inner">
+      <div class="rev" style="text-align:center">
+        <p class="section-label">Statistiques</p>
+        <h2 class="section-title">Le Coût Humain de la Guerre</h2>
+        <p class="section-sub">Des chiffres qui dépassent l'entendement. Chaque nombre cache des millions d'histoires individuelles.</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card rev" data-delay="0.1">
+          <span class="s-icon">⚰️</span>
+          <span class="s-number" data-target="17" data-suffix="M">0</span>
+          <span class="s-name">Morts — 1ère Guerre</span>
+          <div class="s-bar"><div class="s-fill" style="--w:24%"></div></div>
+          <p class="s-ctx">Dont 7M de civils. Soldats morts dans les tranchées de l'Artois au Chemin des Dames.</p>
+        </div>
+        <div class="stat-card rev" data-delay="0.2">
+          <span class="s-icon">💀</span>
+          <span class="s-number" data-target="70" data-suffix="M">0</span>
+          <span class="s-name">Morts — 2ème Guerre</span>
+          <div class="s-bar"><div class="s-fill" style="--w:100%"></div></div>
+          <p class="s-ctx">Dont 55% de civils. Guerre totale : bombardements, génocides, famines et maladies.</p>
+        </div>
+        <div class="stat-card rev" data-delay="0.3">
+          <span class="s-icon">🎖</span>
+          <span class="s-number" data-target="65" data-suffix="M">0</span>
+          <span class="s-name">Soldats mobilisés — WWII</span>
+          <div class="s-bar"><div class="s-fill" style="--w:93%"></div></div>
+          <p class="s-ctx">Plus grand déploiement militaire de l'histoire humaine sur tous les continents.</p>
+        </div>
+        <div class="stat-card rev" data-delay="0.4">
+          <span class="s-icon">✡️</span>
+          <span class="s-number" data-target="6" data-suffix="M">0</span>
+          <span class="s-name">Victimes de la Shoah</span>
+          <div class="s-bar"><div class="s-fill" style="--w:75%"></div></div>
+          <p class="s-ctx">Génocide systématique du peuple juif par le régime nazi entre 1941 et 1945.</p>
+        </div>
+        <div class="stat-card rev" data-delay="0.5">
+          <span class="s-icon">🇷🇺</span>
+          <span class="s-number" data-target="27" data-suffix="M">0</span>
+          <span class="s-name">Soviétiques tués — WWII</span>
+          <div class="s-bar"><div class="s-fill" style="--w:38%"></div></div>
+          <p class="s-ctx">Pays le plus touché. Siège de Leningrad : 800 000 morts en 872 jours.</p>
+        </div>
+        <div class="stat-card rev" data-delay="0.6">
+          <span class="s-icon">💸</span>
+          <span class="s-number" data-target="4000" data-suffix="Md$">0</span>
+          <span class="s-name">Coût économique — WWII</span>
+          <div class="s-bar"><div class="s-fill" style="--w:85%"></div></div>
+          <p class="s-ctx">En valeur actuelle. Le conflit le plus coûteux de l'histoire économique mondiale.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PAGE 5 — COMPARAISON
+  ══════════════════════════════════════ -->
+  <div class="page" id="page-4" data-index="4">
+    <div class="wire-deco top"></div>
+    <div class="page-inner">
+      <div class="rev" style="text-align:center">
+        <p class="section-label">Analyse Comparative</p>
+        <h2 class="section-title">WWI vs WWII : Face à Face</h2>
+      </div>
+      <div class="compare-wrap rev">
+        <div class="c-col ww1-col">
+          <span class="war-badge ww1-badge">WWI</span>
+          <span class="war-dates">1914 — 1918</span>
+          <div class="fact"><div class="fbullet ww1-b"></div><div><span class="flabel">Durée</span><span class="fval">4 ans, 3 mois</span></div></div>
+          <div class="fact"><div class="fbullet ww1-b"></div><div><span class="flabel">Victimes militaires</span><span class="fval">10 millions</span></div></div>
+          <div class="fact"><div class="fbullet ww1-b"></div><div><span class="flabel">Victimes civiles</span><span class="fval">7 millions</span></div></div>
+          <div class="fact"><div class="fbullet ww1-b"></div><div><span class="flabel">Pays impliqués</span><span class="fval">30+ nations</span></div></div>
+          <div class="fact"><div class="fbullet ww1-b"></div><div><span class="flabel">Type de guerre</span><span class="fval">Tranchées</span></div></div>
+          <div class="fact"><div class="fbullet ww1-b"></div><div><span class="flabel">Innovations</span><span class="fval">Gaz, chars, avions</span></div></div>
+          <div class="fact"><div class="fbullet ww1-b"></div><div><span class="flabel">Cause principale</span><span class="fval">Rivalités impérialistes</span></div></div>
+          <div class="fact"><div class="fbullet ww1-b"></div><div><span class="flabel">Fin du conflit</span><span class="fval">Armistice 11 nov. 1918</span></div></div>
+        </div>
+        <div class="c-div"><span>VS</span></div>
+        <div class="c-col ww2-col">
+          <span class="war-badge ww2-badge">WWII</span>
+          <span class="war-dates">1939 — 1945</span>
+          <div class="fact"><div class="fbullet ww2-b"></div><div><span class="flabel">Durée</span><span class="fval">6 ans, 1 jour</span></div></div>
+          <div class="fact"><div class="fbullet ww2-b"></div><div><span class="flabel">Victimes militaires</span><span class="fval">21–25 millions</span></div></div>
+          <div class="fact"><div class="fbullet ww2-b"></div><div><span class="flabel">Victimes civiles</span><span class="fval">50–55 millions</span></div></div>
+          <div class="fact"><div class="fbullet ww2-b"></div><div><span class="flabel">Pays impliqués</span><span class="fval">57 nations</span></div></div>
+          <div class="fact"><div class="fbullet ww2-b"></div><div><span class="flabel">Type de guerre</span><span class="fval">Guerre totale & mobile</span></div></div>
+          <div class="fact"><div class="fbullet ww2-b"></div><div><span class="flabel">Innovations</span><span class="fval">Bombe atomique, V2, radar</span></div></div>
+          <div class="fact"><div class="fbullet ww2-b"></div><div><span class="flabel">Cause principale</span><span class="fval">Nazisme & expansionnisme</span></div></div>
+          <div class="fact"><div class="fbullet ww2-b"></div><div><span class="flabel">Fin du conflit</span><span class="fval">Capitulation 2 sept. 1945</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PAGE 6 — GRAPHIQUES
+  ══════════════════════════════════════ -->
+  <div class="page" id="page-5" data-index="5">
+    <div class="wire-deco top"></div>
+    <div class="page-inner">
+      <div class="rev" style="text-align:center">
+        <p class="section-label">Visualisation des données</p>
+        <h2 class="section-title">Chiffres en Perspective</h2>
+      </div>
+      <div class="charts-grid">
+        <div class="chart-box rev">
+          <p class="chart-title">⚰ Pertes humaines par pays — WWII (millions)</p>
+          <div class="bar-chart">
+            <div class="b-row"><span class="b-lbl">URSS</span><div class="b-track"><div class="b-fill" style="--bw:100%;--bc:#8B1A1A,#C0392B"><span>27M</span></div></div></div>
+            <div class="b-row"><span class="b-lbl">Chine</span><div class="b-track"><div class="b-fill" style="--bw:60%;--bc:#6B0000,#8B1A1A"><span>15M</span></div></div></div>
+            <div class="b-row"><span class="b-lbl">Allemagne</span><div class="b-track"><div class="b-fill" style="--bw:31%;--bc:#8B6914,#C9A84C"><span>7.4M</span></div></div></div>
+            <div class="b-row"><span class="b-lbl">Pologne</span><div class="b-track"><div class="b-fill" style="--bw:25%;--bc:#5C0000,#8B1A1A"><span>6M</span></div></div></div>
+            <div class="b-row"><span class="b-lbl">Japon</span><div class="b-track"><div class="b-fill" style="--bw:15%;--bc:#8B6914,#D4A017"><span>3.1M</span></div></div></div>
+            <div class="b-row"><span class="b-lbl">France</span><div class="b-track"><div class="b-fill" style="--bw:7%;--bc:#3D3D3D,#6B6B6B"><span>560K</span></div></div></div>
+            <div class="b-row"><span class="b-lbl">Royaume-Uni</span><div class="b-track"><div class="b-fill" style="--bw:5%;--bc:#3D3D3D,#6B6B6B"><span>450K</span></div></div></div>
+            <div class="b-row"><span class="b-lbl">USA</span><div class="b-track"><div class="b-fill" style="--bw:4%;--bc:#3D3D3D,#6B6B6B"><span>418K</span></div></div></div>
+          </div>
+        </div>
+        <div class="chart-box rev" style="transition-delay:.15s">
+          <p class="chart-title">📊 Répartition Militaires / Civils</p>
+          <div class="donut-wrap">
+            <div class="donut-block">
+              <p class="donut-label-title">Première Guerre Mondiale</p>
+              <div class="donut-row">
+                <div class="donut-chart">
+                  <svg class="donut-svg" viewBox="0 0 110 110">
+                    <circle class="donut-bg" cx="55" cy="55" r="42"/>
+                    <circle class="donut-ring" cx="55" cy="55" r="42" stroke="#C9A84C" style="--offset:111"/>
+                  </svg>
+                  <div class="donut-lbl">
+                    <span class="donut-pct" style="color:#C9A84C">59%</span>
+                    <span class="donut-sub">Militaires</span>
+                  </div>
+                </div>
+                <div class="legend">
+                  <div class="leg-item"><div class="leg-dot" style="background:#C9A84C"></div>Militaires — 59% (~10M)</div>
+                  <div class="leg-item"><div class="leg-dot" style="background:#3D3D3D"></div>Civils — 41% (~7M)</div>
+                </div>
+              </div>
+            </div>
+            <div class="donut-block">
+              <p class="donut-label-title">Deuxième Guerre Mondiale</p>
+              <div class="donut-row">
+                <div class="donut-chart">
+                  <svg class="donut-svg" viewBox="0 0 110 110">
+                    <circle class="donut-bg" cx="55" cy="55" r="42"/>
+                    <circle class="donut-ring" cx="55" cy="55" r="42" stroke="#8B1A1A" style="--offset:104"/>
+                  </svg>
+                  <div class="donut-lbl">
+                    <span class="donut-pct" style="color:#8B1A1A">61%</span>
+                    <span class="donut-sub">Civils</span>
+                  </div>
+                </div>
+                <div class="legend">
+                  <div class="leg-item"><div class="leg-dot" style="background:#8B1A1A"></div>Civils — 61% (~42M)</div>
+                  <div class="leg-item"><div class="leg-dot" style="background:#3D3D3D"></div>Militaires — 39% (~28M)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PAGE 7 — BATAILLES
+  ══════════════════════════════════════ -->
+  <div class="page" id="page-6" data-index="6">
+    <div class="wire-deco top"></div>
+    <div class="page-inner">
+      <div class="rev" style="text-align:center">
+        <p class="section-label">Batailles Historiques</p>
+        <h2 class="section-title">Les Théâtres d'Opérations</h2>
+        <p class="section-sub">Des lieux gravés dans la mémoire collective, où des hommes ont affronté l'impensable.</p>
+      </div>
+      <div class="battles-grid">
+        <div class="battle-card rev" data-delay="0.05">
+          <span class="b-tag ww1-tag">Première Guerre</span>
+          <h3 class="b-name">Bataille de Verdun</h3>
+          <p class="b-date">21 fév. — 18 déc. 1916</p>
+          <div class="b-cas"><span class="cas-lbl">Victimes :</span><span class="cas-num">700 000</span></div>
+          <p class="b-desc">La bataille la plus longue de la WWI. Symbole de la résistance française, le champ de bataille reste partiellement inhabitable aujourd'hui.</p>
+        </div>
+        <div class="battle-card rev" data-delay="0.1">
+          <span class="b-tag ww1-tag">Première Guerre</span>
+          <h3 class="b-name">Bataille de la Somme</h3>
+          <p class="b-date">1er juil. — 18 nov. 1916</p>
+          <div class="b-cas"><span class="cas-lbl">Victimes :</span><span class="cas-num">1 100 000</span></div>
+          <p class="b-desc">Le 1er juillet 1916 : jour le plus meurtrier de l'armée britannique avec 57 470 victimes. Premier déploiement massif de chars d'assaut.</p>
+        </div>
+        <div class="battle-card rev" data-delay="0.15">
+          <span class="b-tag ww1-tag">Première Guerre</span>
+          <h3 class="b-name">Bataille d'Ypres</h3>
+          <p class="b-date">Trois batailles : 1914, 1915, 1917</p>
+          <div class="b-cas"><span class="cas-lbl">Victimes :</span><span class="cas-num">850 000</span></div>
+          <p class="b-desc">Trois batailles dans la boue des Flandres. Première utilisation massive du gaz moutarde. Passchendaele : symbole de l'horreur des tranchées.</p>
+        </div>
+        <div class="battle-card rev" data-delay="0.2">
+          <span class="b-tag ww2-tag">Deuxième Guerre</span>
+          <h3 class="b-name">Bataille de Stalingrad</h3>
+          <p class="b-date">17 juil. 1942 — 2 fév. 1943</p>
+          <div class="b-cas"><span class="cas-lbl">Victimes :</span><span class="cas-num">2 000 000</span></div>
+          <p class="b-desc">Tournant décisif de la guerre. La 6e Armée allemande encerclée capitule. Première grande défaite de la Wehrmacht. Bataille la plus meurtrière de l'histoire.</p>
+        </div>
+        <div class="battle-card rev" data-delay="0.25">
+          <span class="b-tag ww2-tag">Deuxième Guerre</span>
+          <h3 class="b-name">Débarquement en Normandie</h3>
+          <p class="b-date">6 juin — 25 août 1944</p>
+          <div class="b-cas"><span class="cas-lbl">Victimes :</span><span class="cas-num">425 000</span></div>
+          <p class="b-desc">La plus grande opération amphibie de l'histoire. 156 000 soldats alliés débarquent sur les plages normandes. Début de la libération de l'Europe occidentale.</p>
+        </div>
+        <div class="battle-card rev" data-delay="0.3">
+          <span class="b-tag ww2-tag">Deuxième Guerre</span>
+          <h3 class="b-name">Siège de Leningrad</h3>
+          <p class="b-date">8 sept. 1941 — 27 jan. 1944</p>
+          <div class="b-cas"><span class="cas-lbl">Victimes :</span><span class="cas-num">1 800 000</span></div>
+          <p class="b-desc">872 jours de siège. La population civile résiste malgré la famine et le froid. 800 000 civils morts principalement de faim et de froid.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PAGE 8 — FIN
+  ══════════════════════════════════════ -->
+  <div class="page" id="page-7" data-index="7">
+    <div class="fin-inner">
+      <div class="rev">
+        <span class="fin-ornament">✦</span>
+        <p class="fin-quote">"La paix est le seul combat qui vaille la peine d'être mené."</p>
+        <p class="fin-author">— Albert Camus</p>
+        <div class="fin-rule"></div>
+        <p class="fin-text">Ces conflits ont transformé le monde à jamais. Comprendre leur histoire est un devoir de mémoire envers les millions de vies sacrifiées. L'humanité ne doit jamais oublier.</p>
+        <div class="fin-rule"></div>
+        <p class="fin-credits">Les Deux Guerres Mondiales · Mémoire Historique · 1914–1945</p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- #app -->
+
+<!-- ══════════════════════════════════════
+     NAVIGATION FIXE
+══════════════════════════════════════ -->
+<nav id="nav">
+  <button class="nav-btn active" data-page="0">Accueil</button>
+  <button class="nav-btn" data-page="1">Contexte</button>
+  <button class="nav-btn" data-page="2">Chronologie</button>
+  <button class="nav-btn" data-page="3">Statistiques</button>
+  <button class="nav-btn" data-page="4">Comparaison</button>
+  <button class="nav-btn" data-page="5">Graphiques</button>
+  <button class="nav-btn" data-page="6">Batailles</button>
+  <button class="nav-btn" data-page="7">Fin</button>
+</nav>
+
+<!-- Points latéraux -->
+<div id="dots"></div>
+
+<!-- Flèches -->
+<button class="arrow hidden" id="arrow-up">▲</button>
+<button class="arrow" id="arrow-down">▼</button>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   script.js — Les Deux Guerres Mondiales (multi-page)
+   Modules :
+     1. Constantes & état
+     2. Système de navigation entre pages
+     3. UI : dots, flèches, nav active
+     4. Callbacks d'entrée de page
+     5. Compteurs animés
+     6. Animations de révélation
+     7. Onglets de chronologie
+     8. Particules du hero
+     9. Effet tilt sur les cartes batailles
+    10. Ripple au clic
+    11. Clavier
+    12. Molette / trackpad
+    13. Touch / swipe
+    14. Initialisation
+═══════════════════════════════════════════════════════════ */
+
+'use strict';
+
+/* ───────────────────────────────────────────────────────
+   1. CONSTANTES & ÉTAT GLOBAL
+─────────────────────────────────────────────────────── */
+const pages   = [...document.querySelectorAll('.page')];
+const navBtns = [...document.querySelectorAll('.nav-btn')];
+const dotsEl  = document.getElementById('dots');
+const arrowUp = document.getElementById('arrow-up');
+const arrowDn = document.getElementById('arrow-down');
+const TOTAL   = pages.length;
+
+let current   = 0;   // index de la page visible
+let animating = false; // verrou pendant les transitions
+
+/* ───────────────────────────────────────────────────────
+   2. SYSTÈME DE NAVIGATION
+─────────────────────────────────────────────────────── */
+
+/**
+ * Navigue vers la page [idx].
+ * @param {number}  idx  - index cible
+ * @param {string|null} dir - 'up' | 'down' | null (auto)
+ */
+function goTo(idx, dir = null) {
+  if (animating)                        return;
+  if (idx === current)                  return;
+  if (idx < 0 || idx >= TOTAL)         return;
+
+  animating = true;
+
+  const direction = dir ?? (idx > current ? 'up' : 'down');
+  const prev      = current;
+  current         = idx;
+
+  // ── Sortie de l'ancienne page ──────────────────────
+  pages[prev].classList.add(direction === 'up' ? 'exit-up' : 'exit-down');
+  pages[prev].classList.remove('active');
+
+  // ── Préparation de la nouvelle page ────────────────
+  pages[current].classList.add(direction === 'up' ? 'enter-up' : 'enter-down');
+
+  // Forcer un reflow pour que la classe CSS soit prise en compte
+  void pages[current].offsetHeight;
+
+  // Déclencher la transition CSS
+  requestAnimationFrame(() => {
+    pages[current].classList.remove('enter-up', 'enter-down');
+    pages[current].classList.add('active');
+  });
+
+  // ── Nettoyage après la transition ──────────────────
+  setTimeout(() => {
+    pages[prev].classList.remove('exit-up', 'exit-down');
+    animating = false;
+    onPageEnter(current);
+  }, 580); // durée synchronisée avec CSS transition (.55s + marge)
+
+  updateUI();
+}
+
+/* ───────────────────────────────────────────────────────
+   3. UI : DOTS, FLÈCHES, NAV ACTIVE
+─────────────────────────────────────────────────────── */
+
+// Créer les points latéraux dynamiquement
+function buildDots() {
+  pages.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.title     = navBtns[i]?.textContent || `Page ${i + 1}`;
+    d.addEventListener('click', () => goTo(i));
+    dotsEl.appendChild(d);
+  });
+}
+
+const dots = () => [...dotsEl.querySelectorAll('.dot')];
+
+// Synchroniser tous les indicateurs visuels avec `current`
+function updateUI() {
+  // Boutons de navigation
+  navBtns.forEach((btn, i) => btn.classList.toggle('active', i === current));
+
+  // Points
+  dots().forEach((d, i) => d.classList.toggle('active', i === current));
+
+  // Flèches : masquer si première / dernière page
+  arrowUp.classList.toggle('hidden', current === 0);
+  arrowDn.classList.toggle('hidden', current === TOTAL - 1);
+}
+
+/* ───────────────────────────────────────────────────────
+   4. CALLBACKS D'ENTRÉE DE PAGE
+   Déclenche animations après chaque changement de page
+─────────────────────────────────────────────────────── */
+function onPageEnter(idx) {
+  const page = pages[idx];
+
+  // 4a. Révélations (rev, rev-l, rev-r)
+  triggerReveals(page);
+
+  // 4b. Compteurs
+  page.querySelectorAll('[data-target]').forEach(animateCounter);
+
+  // 4c. Barres de statistiques (animation différée et échelonnée)
+  page.querySelectorAll('.s-fill').forEach((el, i) => {
+    setTimeout(() => el.classList.add('go'), 200 + i * 80);
+  });
+
+  // 4d. Barres du graphique (échelonnées)
+  page.querySelectorAll('.b-fill').forEach((el, i) => {
+    setTimeout(() => el.classList.add('go'), 150 + i * 110);
+  });
+
+  // 4e. Donuts SVG
+  page.querySelectorAll('.donut-ring').forEach((el, i) => {
+    setTimeout(() => el.classList.add('go'), 300 + i * 200);
+  });
+}
+
+/* ───────────────────────────────────────────────────────
+   5. COMPTEURS ANIMÉS
+─────────────────────────────────────────────────────── */
+
+/**
+ * Anime un élément de 0 jusqu'à data-target.
+ * Protection contre la double animation via el._counted.
+ */
+function animateCounter(el) {
+  if (el._counted) return;
+  el._counted = true;
+
+  const target   = parseInt(el.dataset.target, 10);
+  const suffix   = el.dataset.suffix || '';
+  const duration = 2000; // ms
+
+  function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+
+  const start = performance.now();
+  function step(now) {
+    const progress = Math.min((now - start) / duration, 1);
+    el.textContent = Math.round(easeOutCubic(progress) * target).toLocaleString('fr-FR') + suffix;
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+/* ───────────────────────────────────────────────────────
+   6. RÉVÉLATIONS AU SCROLL / ENTRÉE DE PAGE
+─────────────────────────────────────────────────────── */
+
+/**
+ * Active la classe .show sur les éléments .rev / .rev-l / .rev-r
+ * en respectant les délais définis via data-delay.
+ */
+function triggerReveals(container) {
+  container.querySelectorAll('.rev, .rev-l, .rev-r').forEach((el, i) => {
+    const dataDelay = parseFloat(el.dataset.delay || 0) * 1000;
+    const indexDelay = i * 55; // décalage progressif
+    setTimeout(() => el.classList.add('show'), dataDelay + indexDelay);
+  });
+}
+
+/* ───────────────────────────────────────────────────────
+   7. ONGLETS CHRONOLOGIE (WWI / WWII)
+─────────────────────────────────────────────────────── */
+function initTimelineTabs() {
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('.tab-btn');
+    if (!btn) return;
+
+    const war    = btn.dataset.war;
+    const parent = btn.closest('.page-inner') || document;
+
+    // Désactiver tous les boutons de la même page
+    parent.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    // Masquer toutes les pistes et afficher la bonne
+    document.querySelectorAll('.timeline-track').forEach(t => t.classList.remove('active'));
+    const track = document.getElementById(war + '-track');
+    if (track) track.classList.add('active');
+  });
+}
+
+/* ───────────────────────────────────────────────────────
+   8. PARTICULES FLOTTANTES (hero, page 1)
+─────────────────────────────────────────────────────── */
+function initParticles() {
+  const container = document.getElementById('particles');
+  if (!container) return;
+
+  const COUNT = 38;
+
+  for (let i = 0; i < COUNT; i++) {
+    const p    = document.createElement('div');
+    p.className = 'particle';
+
+    const size = 1 + Math.random() * 2.2;
+
+    p.style.cssText = [
+      `left:${Math.random() * 100}%`,
+      `width:${size}px`,
+      `height:${size}px`,
+      `animation-duration:${6 + Math.random() * 10}s`,
+      `animation-delay:${Math.random() * 9}s`,
+    ].join(';');
+
+    container.appendChild(p);
+  }
+}
+
+/* ───────────────────────────────────────────────────────
+   9. EFFET TILT SUR LES CARTES BATAILLES
+─────────────────────────────────────────────────────── */
+function initCardTilt() {
+  document.querySelectorAll('.battle-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const rect = card.getBoundingClientRect();
+      const dx   = (e.clientX - rect.left  - rect.width  / 2) / (rect.width  / 2);
+      const dy   = (e.clientY - rect.top   - rect.height / 2) / (rect.height / 2);
+      card.style.transform = `translateY(-6px) perspective(600px) rotateX(${-dy * 4}deg) rotateY(${dx * 4}deg)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+}
+
+/* ───────────────────────────────────────────────────────
+   10. RIPPLE AU CLIC (effet "impact de balle")
+─────────────────────────────────────────────────────── */
+function initClickRipple() {
+  // Injecter l'animation une seule fois
+  const style = document.createElement('style');
+  style.textContent = `
+    @keyframes ripple-out {
+      0%   { transform: translate(-50%,-50%) scale(1);  opacity: .8; }
+      100% { transform: translate(-50%,-50%) scale(14); opacity: 0;  }
+    }
+  `;
+  document.head.appendChild(style);
+
+  document.addEventListener('click', e => {
+    // Ignorer les clics sur nav / boutons
+    if (e.target.closest('nav, button, .tab-btn')) return;
+
+    const ripple = document.createElement('div');
+    ripple.style.cssText = [
+      'position:fixed',
+      `left:${e.clientX}px`,
+      `top:${e.clientY}px`,
+      'width:5px', 'height:5px',
+      'border-radius:50%',
+      'background:rgba(139,26,26,.7)',
+      'transform:translate(-50%,-50%)',
+      'pointer-events:none',
+      'z-index:99999',
+      'animation:ripple-out .5s ease-out forwards',
+    ].join(';');
+
+    document.body.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 550);
+  });
+}
+
+/* ───────────────────────────────────────────────────────
+   11. NAVIGATION CLAVIER
+─────────────────────────────────────────────────────── */
+function initKeyboard() {
+  document.addEventListener('keydown', e => {
+    switch (e.key) {
+      case 'ArrowDown':
+      case 'PageDown':  goTo(current + 1); break;
+      case 'ArrowUp':
+      case 'PageUp':    goTo(current - 1); break;
+      case 'Home':      goTo(0);           break;
+      case 'End':       goTo(TOTAL - 1);   break;
+    }
+  });
+}
+
+/* ───────────────────────────────────────────────────────
+   12. NAVIGATION À LA MOLETTE / TRACKPAD
+─────────────────────────────────────────────────────── */
+function initWheel() {
+  let wheelLock = false;
+
+  window.addEventListener('wheel', e => {
+    // Laisser la chronologie défiler horizontalement
+    if (e.target.closest('.timeline-scroll')) return;
+
+    if (wheelLock) return;
+    wheelLock = true;
+    setTimeout(() => { wheelLock = false; }, 900);
+
+    if (e.deltaY > 30)  goTo(current + 1);
+    if (e.deltaY < -30) goTo(current - 1);
+  }, { passive: true });
+}
+
+/* ───────────────────────────────────────────────────────
+   13. NAVIGATION TACTILE (SWIPE)
+─────────────────────────────────────────────────────── */
+function initTouch() {
+  let startY = null;
+
+  document.addEventListener('touchstart', e => {
+    startY = e.touches[0].clientY;
+  }, { passive: true });
+
+  document.addEventListener('touchend', e => {
+    if (startY === null) return;
+    const dy = startY - e.changedTouches[0].clientY;
+    if (Math.abs(dy) > 50) {
+      dy > 0 ? goTo(current + 1) : goTo(current - 1);
+    }
+    startY = null;
+  });
+}
+
+/* ───────────────────────────────────────────────────────
+   14. INITIALISATION
+─────────────────────────────────────────────────────── */
+(function init() {
+  // Construire les points
+  buildDots();
+
+  // Wiring des boutons de navigation
+  navBtns.forEach(btn => {
+    btn.addEventListener('click', () => goTo(parseInt(btn.dataset.page, 10)));
+  });
+
+  // Flèches
+  arrowUp.addEventListener('click', () => goTo(current - 1));
+  arrowDn.addEventListener('click', () => goTo(current + 1));
+
+  // Initialiser tous les modules
+  initParticles();
+  initTimelineTabs();
+  initCardTilt();
+  initClickRipple();
+  initKeyboard();
+  initWheel();
+  initTouch();
+
+  // État initial de l'UI
+  updateUI();
+
+  // Déclencher les animations de la page 1 (hero)
+  // Les compteurs hero sont lancés via l'animation CSS (fade-in)
+  // On les déclenche manuellement après délai
+  setTimeout(() => {
+    pages[0].querySelectorAll('[data-target]').forEach(animateCounter);
+  }, 2100);
+
+  // Déclencher les révélations pour toutes les pages déjà
+  // partiellement visibles au départ (page 0)
+  onPageEnter(0);
+})();
+
+</script>
+</body>
+</html>
